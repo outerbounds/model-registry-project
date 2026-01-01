@@ -32,7 +32,7 @@ from playwright.async_api import async_playwright, Page, Browser
 
 # Configuration
 BASE_URL = "http://localhost:8001"
-DEFAULT_BRANCH = "prod" # "user_eddie_at_outerbounds_co"  # Sanitized branch name
+DEFAULT_BRANCH = "main"  # Assets stored under git branch, not metaflow branch
 SCREENSHOTS_DIR = Path(__file__).parent / "screenshots"
 
 

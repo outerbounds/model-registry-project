@@ -148,11 +148,12 @@ templates.env.filters["format_timestamp"] = format_timestamp
 PROJECT = os.environ.get("OB_PROJECT", "crypto_anomaly")
 
 # Default branch for initial load (user can change in UI)
-DEFAULT_BRANCH = os.environ.get("OB_BRANCH", "prod")
+# Assets are stored under git branches (e.g., "main"), not metaflow branches (e.g., "prod")
+DEFAULT_BRANCH = os.environ.get("OB_BRANCH", "main")
 
 # Suggested branches shown in dropdown - users can type any branch
 # These are just hints, the UI allows entering any branch name
-SUGGESTED_BRANCHES = ["prod"]
+SUGGESTED_BRANCHES = ["main"]
 
 
 def get_asset_client(branch: str) -> Asset:
