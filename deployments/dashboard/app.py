@@ -596,12 +596,16 @@ async def overview(request: Request):
         except Exception as e:
             print(f"[DEBUG] Failed to load champion run {champion_run_id}: {e}")
 
-    return templates.TemplateResponse("overview.html", get_template_context(
-        request, branch,
-        status=status,
-        evaluation=evaluation,
-        champion=champion_details,
-    ))
+    return templates.TemplateResponse(
+        request=request,
+        name="overview.html",
+        context=get_template_context(
+            request, branch,
+            status=status,
+            evaluation=evaluation,
+            champion=champion_details,
+        ),
+    )
 
 
 @app.get("/data", response_class=HTMLResponse)
@@ -632,10 +636,14 @@ async def data_explorer(request: Request):
                 "message": "No data yet",
             })
 
-    return templates.TemplateResponse("data.html", get_template_context(
-        request, branch,
-        data_assets=data_assets,
-    ))
+    return templates.TemplateResponse(
+        request=request,
+        name="data.html",
+        context=get_template_context(
+            request, branch,
+            data_assets=data_assets,
+        ),
+    )
 
 
 @app.get("/models", response_class=HTMLResponse)
@@ -661,13 +669,17 @@ async def model_registry(request: Request):
     # Count champions to validate uniqueness
     champion_count = sum(1 for v in versions if v.get("alias") == "champion")
 
-    return templates.TemplateResponse("models.html", get_template_context(
-        request, branch,
-        versions=versions,
-        error_message=error_message,
-        champion=champion,
-        champion_count=champion_count,
-    ))
+    return templates.TemplateResponse(
+        request=request,
+        name="models.html",
+        context=get_template_context(
+            request, branch,
+            versions=versions,
+            error_message=error_message,
+            champion=champion,
+            champion_count=champion_count,
+        ),
+    )
 
 
 
@@ -885,11 +897,15 @@ async def cards_page(request: Request):
             print(f"[DEBUG] cards_page error for {flow_name}: {e}")
             pass
 
-    return templates.TemplateResponse("cards.html", get_template_context(
-        request, branch,
-        cards=cards_info,
-        flow_runs=flow_runs,  # For intra-flow comparison dropdowns
-    ))
+    return templates.TemplateResponse(
+        request=request,
+        name="cards.html",
+        context=get_template_context(
+            request, branch,
+            cards=cards_info,
+            flow_runs=flow_runs,  # For intra-flow comparison dropdowns
+        ),
+    )
 
 
 # =============================================================================
