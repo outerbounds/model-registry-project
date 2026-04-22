@@ -67,14 +67,14 @@ class EvaluateDetectorFlow(ProjectFlow):
     # Data source override - Parameter overrides config at runtime
     eval_data_source = Parameter(
         "eval_data_source",
-        default=None,
-        help="Override eval data source: 'eval_holdout' (default) or 'fresh'. If not set, uses eval_config."
+        default="eval_holdout",
+        help="Eval data source: 'eval_holdout' or 'fresh'"
     )
 
     eval_data_version = Parameter(
         "eval_data_version",
-        default=None,
-        help="Override eval data version (e.g., 'latest', 'latest-1'). If not set, uses eval_config."
+        default="latest",
+        help="Eval data version (e.g., 'latest', 'latest-1')"
     )
 
     @step
