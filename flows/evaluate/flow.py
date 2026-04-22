@@ -67,14 +67,14 @@ class EvaluateDetectorFlow(ProjectFlow):
     # Data source override - Parameter overrides config at runtime
     eval_data_source = Parameter(
         "eval_data_source",
-        default=None,
-        help="Override eval data source: 'eval_holdout' (default) or 'fresh'. If not set, uses eval_config."
+        default="eval_holdout",
+        help="Eval data source: 'eval_holdout' or 'fresh'"
     )
 
     eval_data_version = Parameter(
         "eval_data_version",
-        default=None,
-        help="Override eval data version (e.g., 'latest', 'latest-1'). If not set, uses eval_config."
+        default="latest",
+        help="Eval data version (e.g., 'latest', 'latest-1')"
     )
 
     @step
@@ -131,8 +131,16 @@ class EvaluateDetectorFlow(ProjectFlow):
         config_source = self.eval_config.get("eval_data_source") if self.eval_config else None
         config_version = self.eval_config.get("eval_data_version") if self.eval_config else None
 
-        data_source = self.eval_data_source or config_source or "eval_holdout"
-        data_version = self.eval_data_version or config_version or "latest"
+        # Guard against string "None" from Parameter serialization in Argo triggers
+        def _resolve(param, config_val, default):
+            if param and str(param) != "None":
+                return param
+            if config_val and str(config_val) != "None":
+                return config_val
+            return default
+
+        data_source = _resolve(self.eval_data_source, config_source, "eval_holdout")
+        data_version = _resolve(self.eval_data_version, config_version, "latest")
 
         print(f"\nEvaluation data source: {data_source}")
         print(f"Evaluation data version: {data_version}")

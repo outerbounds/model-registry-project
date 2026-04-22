@@ -75,7 +75,7 @@ class IngestMarketDataFlow(ProjectFlow):
         # Write Parquet snapshot to cloud storage for fast-data accumulation
         print("\nWriting Parquet snapshot to storage...")
         try:
-            store = SnapshotStore(self.prj.project, self.prj.branch)
+            store = SnapshotStore(self.prj.project, self.prj.write_branch)
             snapshot_meta = store.write_snapshot(
                 self.feature_set,
                 flow_name=current.flow_name,
