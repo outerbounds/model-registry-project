@@ -131,7 +131,7 @@ class BuildDatasetFlow(ProjectFlow):
         import pandas as pd
 
         snapshot_store = SnapshotStore(self.prj.project, self.prj.branch)
-        dataset_store = DatasetStore(self.prj.project, self.prj.branch)
+        dataset_store = DatasetStore(self.prj.project, self.prj.write_branch)
 
         root, provider = get_datastore_root()
         print(f"Storage: {provider} ({root})")

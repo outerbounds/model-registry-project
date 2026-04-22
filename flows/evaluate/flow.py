@@ -131,8 +131,16 @@ class EvaluateDetectorFlow(ProjectFlow):
         config_source = self.eval_config.get("eval_data_source") if self.eval_config else None
         config_version = self.eval_config.get("eval_data_version") if self.eval_config else None
 
-        data_source = self.eval_data_source or config_source or "eval_holdout"
-        data_version = self.eval_data_version or config_version or "latest"
+        # Guard against string "None" from Parameter serialization in Argo triggers
+        def _resolve(param, config_val, default):
+            if param and str(param) != "None":
+                return param
+            if config_val and str(config_val) != "None":
+                return config_val
+            return default
+
+        data_source = _resolve(self.eval_data_source, config_source, "eval_holdout")
+        data_version = _resolve(self.eval_data_version, config_version, "latest")
 
         print(f"\nEvaluation data source: {data_source}")
         print(f"Evaluation data version: {data_version}")
